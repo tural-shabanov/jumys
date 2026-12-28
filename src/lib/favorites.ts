@@ -4,7 +4,11 @@ import type { Listing } from "@/data/listing"
 // Избранные вакансии («Мэтчи»). Хранятся локально в браузере (localStorage),
 // без бэкенда. Свайп вправо или ♥ в карточке добавляет сюда.
 
-export type FavItem = Listing & { savedAt: number }
+export type FavItem = Listing & {
+  savedAt: number
+  /** Был отклик (свайп вправо или кнопка), а не просто ♥. */
+  applied?: boolean
+}
 
 const KEY = "jumys.favorites.v1"
 
@@ -63,6 +67,18 @@ export function addFavorite(l: Listing) {
   emit()
 }
 
+/** Отклик: вакансия попадает в Избранное с отметкой, что отклик был. */
+export function applyTo(l: Listing) {
+  const s = sig(l)
+  const saved = cache.find((f) => sig(f) === s)
+  if (saved?.applied) return
+  cache = saved
+    ? cache.map((f) => (f === saved ? { ...f, applied: true } : f))
+    : [{ ...l, savedAt: Date.now(), applied: true }, ...cache]
+  persist()
+  emit()
+}
+
 export function removeFavorite(l: { title: string; subtitle: string; price: number }) {
   const s = sig(l)
   const next = cache.filter((f) => sig(f) !== s)
@@ -99,6 +115,15 @@ export function useFavoriteCount(): number {
     subscribe,
     () => cache.length,
     () => 0,
+  )
+}
+
+/** Был ли отклик на вакансию, реактивно. */
+export function useIsApplied(l: Listing | null): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => (l ? cache.some((f) => f.applied && sig(f) === sig(l)) : false),
+    () => false,
   )
 }
 

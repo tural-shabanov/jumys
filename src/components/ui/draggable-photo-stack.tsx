@@ -3,6 +3,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MutableRefObject,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react"
@@ -36,6 +37,8 @@ export interface KineticSwipeDeckProps<T extends SwipeItem> {
   onTap?: (cardId: string) => void
   /** Карточки кончились. */
   onComplete?: () => void
+  /** Сюда стопка кладёт функцию, которой можно смахнуть верхнюю карточку кнопкой. */
+  swipeRef?: MutableRefObject<((dir: "left" | "right") => void) | null>
 }
 
 const THRESHOLD = 92
@@ -58,6 +61,7 @@ export function KineticSwipeDeck<T extends SwipeItem>({
   onAnswer,
   onTap,
   onComplete,
+  swipeRef,
 }: KineticSwipeDeckProps<T>) {
   const [index, setIndex] = useState(0)
   const [drag, setDrag] = useState({ x: 0, y: 0 })
@@ -94,6 +98,16 @@ export function KineticSwipeDeck<T extends SwipeItem>({
       setIndex((i) => i + 1)
     }, THROW_MS + 60)
   }
+
+  // Смахивание кнопкой: сразу показываем штамп и отправляем карточку той же анимацией.
+  useEffect(() => {
+    if (!swipeRef) return
+    swipeRef.current = (dir) => {
+      if (busy || done) return
+      setDrag({ x: dir === "right" ? THRESHOLD : -THRESHOLD, y: 0 })
+      commit(dir)
+    }
+  })
 
   const pointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (busy || done) return

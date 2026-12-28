@@ -1,16 +1,20 @@
 import type { Listing } from "@/data/listing"
 import { formatNumber } from "@/lib/format"
-import { toggleFavorite, useIsFavorite } from "@/lib/favorites"
+import { applyTo, toggleFavorite, useIsApplied, useIsFavorite } from "@/lib/favorites"
 
 // Подробное окно вакансии (шторка снизу). Открывается по тапу на карточку.
 export default function ListingDetail({
   item,
   onClose,
+  onApply,
 }: {
   item: Listing | null
   onClose: () => void
+  /** Что сделать после отклика (в ленте карточка улетает вправо). */
+  onApply?: () => void
 }) {
   const fav = useIsFavorite(item)
+  const applied = useIsApplied(item)
   if (!item) return null
 
   return (
@@ -85,9 +89,18 @@ export default function ListingDetail({
 
           <button
             type="button"
-            className="mt-6 w-full rounded-2xl bg-no py-3.5 text-[15px] font-semibold text-white shadow-sm transition-transform active:scale-[.98]"
+            disabled={applied}
+            onClick={() => {
+              applyTo(item)
+              onApply?.()
+            }}
+            className={`mt-6 w-full rounded-2xl py-3.5 text-[15px] font-semibold ${
+              applied
+                ? "bg-surface text-muted"
+                : "bg-no text-white shadow-sm transition-transform active:scale-[.98]"
+            }`}
           >
-            Откликнуться
+            {applied ? "Вы откликнулись" : "Откликнуться"}
           </button>
         </div>
       </div>

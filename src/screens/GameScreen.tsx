@@ -4,7 +4,7 @@ import ListingDetail from "@/components/ListingDetail"
 import { makeJobBatch } from "@/data/jobs"
 import type { Listing } from "@/data/listing"
 import { useCategory, type Category } from "@/lib/category"
-import { addFavorite } from "@/lib/favorites"
+import { applyTo } from "@/lib/favorites"
 import { formatNumber } from "@/lib/format"
 
 const FEEDS: Record<Category, () => Listing[]> = {
@@ -31,13 +31,14 @@ export default function GameScreen() {
   const cards = useMemo(() => [...base, ...extra], [base, extra])
 
   const [selected, setSelected] = useState<Listing | null>(null)
+  const swipeRef = useRef<((dir: "left" | "right") => void) | null>(null)
 
   const onAnswer = (id: string, value: boolean) => {
     answeredRef.current += 1
     // Свайп вправо — сохраняем вакансию в Избранное.
     if (value) {
       const card = cards.find((c) => c.id === id)
-      if (card) addFavorite(card)
+      if (card) applyTo(card)
     }
     if (cards.length - answeredRef.current < 8) {
       setExtra((e) => [...e, ...FEEDS[category]()])
@@ -55,8 +56,16 @@ export default function GameScreen() {
         onAnswer={onAnswer}
         onTap={(id) => setSelected(cards.find((c) => c.id === id) ?? null)}
         onComplete={() => setExtra((e) => [...e, ...FEEDS[category]()])}
+        swipeRef={swipeRef}
       />
-      <ListingDetail item={selected} onClose={() => setSelected(null)} />
+      <ListingDetail
+        item={selected}
+        onClose={() => setSelected(null)}
+        onApply={() => {
+          setSelected(null)
+          swipeRef.current?.("right")
+        }}
+      />
     </>
   )
 }
