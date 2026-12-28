@@ -1,9 +1,9 @@
 {
-  "name": "koloda",
+  "name": "jumys",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Колода — платформа свайп-карточек: создавай колоды вопросов и проходи чужие свайпами Да/Нет",
+  "description": "Жумыс: поиск работы одним свайпом",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
