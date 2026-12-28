@@ -233,11 +233,10 @@ export function KineticSwipeDeck<T extends SwipeItem>({
 }
 
 const STYLES = `
-.ks-stage{--card:#f5f1e8;--ink:#171714;--muted:#8a857c;--line:rgba(255,255,255,.14);--panel:#0f0f12;position:relative;width:100%;flex:1 1 auto;height:100%;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.07) calc(50% - 1px),rgba(255,255,255,.07) calc(50% + 1px),transparent calc(50% + 1px)),var(--panel)}
-.ks-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px,46px 46px;opacity:.35;pointer-events:none}
+.ks-stage{--card:#f5f1e8;--ink:#171714;--muted:#8a857c;--panel:var(--app-stage);position:relative;width:100%;flex:1 1 auto;height:100%;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(28,33,30,.09) calc(50% - 1px),rgba(28,33,30,.09) calc(50% + 1px),transparent calc(50% + 1px)),var(--panel)}
 .ks-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .14s ease}
-.ks-glow.yes{background:linear-gradient(90deg,transparent 40%,rgba(22,163,74,.42) 100%)}
-.ks-glow.no{background:linear-gradient(90deg,rgba(225,29,72,.42) 0%,transparent 60%)}
+.ks-glow.yes{background:linear-gradient(90deg,transparent 40%,rgba(34,197,94,.75) 100%)}
+.ks-glow.no{background:linear-gradient(90deg,rgba(225,29,72,.7) 0%,transparent 60%)}
 .ks-top{position:absolute;top:14px;left:0;right:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
 .ks-feedback{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:25;pointer-events:none;width:max-content;max-width:88%}
 .ks-deck{position:relative;width:min(330px,82vw);height:min(468px,60vh);min-height:380px;perspective:1100px}

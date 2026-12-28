@@ -2,21 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Тема приложения (только светлая) ────────────────────────────────────────
-   Палитра согласована с CSS исходного компонента карточек (STYLES внутри
-   draggable-photo-stack.tsx). */
+/* ── Цвета приложения ────────────────────────────────────────────────────────
+   Чтобы сменить фон, достаточно поправить первые пять строк. */
 :root {
-  --app-bg: #0b0b0d;
-  --app-panel: #101013;
-  --app-surface: #18181c;
-  --app-ink: #f2f1ee;
-  --app-muted: #9a958d;
-  --app-line: #2a2a2f;
+  --app-stage: #eceae7; /* фон за карточками и в «Избранном» */
+  --app-bg: #dedbd7; /* вокруг приложения на широком экране */
+  --app-header: #ffffff; /* шапка */
+  --app-panel: #ffffff; /* меню, профиль и окно вакансии */
+  --app-surface: #ffffff; /* строки и таблицы */
+  --app-ink: #1e1c1a;
+  --app-muted: #66625d;
+  --app-line: #dedbd6;
   --app-brand: #8b83ff;
   --app-yes: #22c55e;
   --app-no: #e11d48;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
@@ -49,11 +50,11 @@ body {
   }
 }
 
-/* Тёмное матовое «стекло» (для шапки) */
-.app-glass-dark {
-  background: #090909;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+/* Шапка */
+.app-header {
+  background: var(--app-header);
+  border-bottom: 1px solid var(--app-line);
+  box-shadow: 0 1px 10px rgba(28, 33, 30, 0.08);
 }
 
 /* Выезд шторки с деталями снизу */

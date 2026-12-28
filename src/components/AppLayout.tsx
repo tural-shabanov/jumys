@@ -5,7 +5,7 @@ import { useFavoriteCount } from "@/lib/favorites"
 import Sidebar from "@/components/Sidebar"
 import Profile from "@/components/Profile"
 
-// Оболочка: тёмная шапка с бургером (слева — сайдбар с направлениями),
+// Оболочка: шапка с бургером (слева — сайдбар с направлениями),
 // сердечком (избранное + счётчик) и аватаром (профиль — только фронтенд).
 export default function AppLayout() {
   const { category } = useCategory()
@@ -20,21 +20,21 @@ export default function AppLayout() {
   const title = onFavorites ? "Избранное" : currentLabel
 
   return (
-    <div className="mx-auto flex min-h-svh w-full max-w-[480px] flex-col bg-panel">
-      <header className="app-glass-dark pt-safe sticky top-0 z-30">
+    <div className="mx-auto flex min-h-svh w-full max-w-[480px] flex-col bg-stage">
+      <header className="app-header pt-safe sticky top-0 z-30">
         <div className="flex h-14 items-center justify-between px-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label="Меню"
               onClick={() => setMenuOpen(true)}
-              className="grid h-9 w-9 place-items-center rounded-lg text-white transition-transform active:scale-95"
+              className="grid h-9 w-9 place-items-center rounded-lg text-ink transition-transform active:scale-95"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
               </svg>
             </button>
-            <span className="text-[16px] font-semibold text-white">{title}</span>
+            <span className="text-[16px] font-semibold text-ink">{title}</span>
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -43,10 +43,10 @@ export default function AppLayout() {
               aria-label="Избранное"
               onClick={() => navigate("/favorites")}
               className={`relative grid h-9 w-9 place-items-center rounded-lg transition-transform active:scale-95 ${
-                onFavorites ? "text-[#e11d48]" : "text-white"
+                onFavorites ? "text-no" : "text-ink"
               }`}
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill={onFavorites ? "#e11d48" : "none"} aria-hidden>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill={onFavorites ? "currentColor" : "none"} aria-hidden>
                 <path
                   d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"
                   stroke="currentColor"

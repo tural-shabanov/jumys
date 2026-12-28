@@ -74,12 +74,12 @@ export default function FavoritesScreen() {
               type="button"
               onClick={() => removeFavorite(it)}
               aria-label="Убрать из избранного"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#e11d48] transition-transform active:scale-90"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-no transition-transform active:scale-90"
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#e11d48" aria-hidden>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                 <path
                   d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13Z"
-                  stroke="#e11d48"
+                  stroke="currentColor"
                   strokeWidth="1.9"
                   strokeLinejoin="round"
                 />

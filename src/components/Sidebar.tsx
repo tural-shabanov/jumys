@@ -11,16 +11,16 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
     <div className="fixed inset-0 z-50" onClick={onClose}>
       <div className="absolute inset-0 bg-black/55" />
       <aside
-        className="drawer-left absolute left-0 top-0 flex h-full w-[82%] max-w-[300px] flex-col bg-[#141417] shadow-2xl"
+        className="drawer-left absolute left-0 top-0 flex h-full w-[82%] max-w-[300px] flex-col bg-panel shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="pt-safe flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
-          <span className="text-[17px] font-bold text-white">Жумыс</span>
+        <div className="pt-safe flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
+          <span className="text-[17px] font-bold text-ink">Жумыс</span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Закрыть"
-            className="grid h-8 w-8 place-items-center rounded-full text-white/70 transition-colors hover:text-white"
+            className="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:text-ink"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
@@ -29,7 +29,7 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
         </div>
 
         <nav className="p-3">
-          <p className="px-2 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-white/40">
+          <p className="px-2 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
             Направление
           </p>
           {CATEGORIES.map((c) => {
@@ -44,7 +44,7 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
                   onClose()
                 }}
                 className={`mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-medium transition-colors ${
-                  active ? "text-white" : "text-white/65 hover:text-white"
+                  active ? "text-white" : "text-muted hover:text-ink"
                 }`}
                 style={active ? { background: "var(--app-no)" } : undefined}
               >

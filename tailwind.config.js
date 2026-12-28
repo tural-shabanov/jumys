@@ -7,6 +7,7 @@ export default {
       // (см. src/index.css) — они меняются в светлой/тёмной теме.
       colors: {
         bg: "var(--app-bg)",
+        stage: "var(--app-stage)",
         panel: "var(--app-panel)",
         surface: "var(--app-surface)",
         ink: "var(--app-ink)",
