@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Тема приложения (только светлая) ────────────────────────────────────────
+   Палитра согласована с CSS исходного компонента карточек (STYLES внутри
+   draggable-photo-stack.tsx). */
+:root {
+  --app-bg: #0b0b0d;
+  --app-panel: #101013;
+  --app-surface: #18181c;
+  --app-ink: #f2f1ee;
+  --app-muted: #9a958d;
+  --app-line: #2a2a2f;
+  --app-brand: #8b83ff;
+  --app-yes: #22c55e;
+  --app-no: #e11d48;
+
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-ink);
+  font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* На мобильных: без резинки прокрутки за краями и без синей подсветки тапа */
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Приложение всегда во всю высоту вьюпорта, с учётом «чёлок»/жестов */
+#root {
+  min-height: 100svh;
+}
+
+@layer components {
+  /* Единый стиль полей ввода в формах */
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none focus:border-brand;
+  }
+}
+
+/* Тёмное матовое «стекло» (для шапки) */
+.app-glass-dark {
+  background: #090909;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Выезд шторки с деталями снизу */
+@keyframes sheetup {
+  from {
+    transform: translateY(100%);
+  }
+}
+.sheet-up {
+  animation: sheetup 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Боковые шторки (меню слева, профиль справа) */
+@keyframes drawerleft {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes drawerright {
+  from {
+    transform: translateX(100%);
+  }
+}
+.drawer-left {
+  animation: drawerleft 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.drawer-right {
+  animation: drawerright 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-up,
+  .drawer-left,
+  .drawer-right {
+    animation: none;
+  }
+}
+
+/* Всплытие плашки результата (снизу) */
+@keyframes fbpop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+.fb-pop {
+  animation: fbpop 0.2s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb-pop {
+    animation: none;
+  }
+}
+
+@layer utilities {
+  /* Отступы под системные safe-area (нужно на телефоне в APK) */
+  .pt-safe {
+    padding-top: max(env(safe-area-inset-top), 0px);
+  }
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Твой вайб">
+  <defs>
+    <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2c966"/>
+      <stop offset="0.5" stop-color="#f2795f"/>
+      <stop offset="1" stop-color="#e11d48"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx="0.5" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#g5)"/>
+  <rect width="400" height="500" fill="url(#glow5)"/>
+  <circle cx="310" cy="115" r="85" fill="#ffffff" opacity="0.12"/>
+  <circle cx="80" cy="425" r="120" fill="#000000" opacity="0.06"/>
+  <text x="200" y="275" font-size="150" text-anchor="middle" dominant-baseline="central">✨</text>
+</svg>
